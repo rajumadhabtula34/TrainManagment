@@ -1,52 +1,52 @@
-# Train Consist Management App - UC5
+# Train Consist Management App - UC6
 
-## Use Case 5: Preserve Insertion Order of Bogies (LinkedHashSet)
+## Use Case 6: Map Bogie to Capacity (HashMap)
 
 ### Objective
 
-The objective of this use case is to maintain the train formation in the order in which bogies are attached while preventing duplicate entries. The application uses Java's `LinkedHashSet`, which combines the uniqueness of a `Set` with the insertion-order preservation of a linked structure.
+The objective of this use case is to associate each passenger bogie with its seating capacity using Java's `HashMap`. This demonstrates how key–value pairs can be used to model real-world relationships efficiently.
 
 ### Problem Statement
 
-In a railway system, each bogie should appear only once in the train formation. At the same time, the physical attachment order of bogies must be preserved. A `LinkedHashSet` satisfies both requirements by automatically removing duplicates and maintaining insertion order.
+A railway system requires more than just the names of bogies. Each bogie must also store its seating capacity. By using a `HashMap`, each bogie name is mapped directly to its corresponding capacity, enabling fast retrieval and efficient data management.
 
 ### Concepts Used
 
-* Set Interface
-* LinkedHashSet
-* add()
-* size()
-* Automatic Duplicate Elimination
-* Insertion Order Preservation
+* Map Interface
+* HashMap
+* put()
+* entrySet()
+* Map.Entry
+* Key–Value Mapping
 
 ### Requirements
 
-* Create a `LinkedHashSet<String>` to represent the train formation.
-* Add the following bogies:
+* Create a `HashMap<String, Integer>`.
+* Store the following mappings:
 
-  * Engine
-  * Sleeper
-  * Cargo
-  * Guard
-* Attempt to add a duplicate bogie (`Sleeper`).
-* Display the final train formation.
-* Verify that duplicate bogies are not stored.
+  * Sleeper → 72
+  * AC Chair → 56
+  * First Class → 24
+* Iterate through the map using `entrySet()`.
+* Display each bogie along with its seating capacity.
 
 ### Expected Output
 
 ```text
-Train Formation:
-[Engine, Sleeper, Cargo, Guard]
-
-Total Bogies : 4
+Bogie Capacity Details:
+Sleeper -> 72 Seats
+AC Chair -> 56 Seats
+First Class -> 24 Seats
 ```
+
+> **Note:** The order of output may vary because `HashMap` does not maintain insertion order.
 
 ### Learning Outcomes
 
-* Understand the difference between `HashSet` and `LinkedHashSet`.
-* Learn how `LinkedHashSet` preserves insertion order.
-* Prevent duplicate entries automatically.
-* Model a train formation that is both unique and ordered.
+* Understand the `Map` interface and `HashMap`.
+* Learn how to store and retrieve key–value pairs.
+* Iterate over a map using `entrySet()`.
+* Model real-world data relationships using maps.
 
 ### Author
 

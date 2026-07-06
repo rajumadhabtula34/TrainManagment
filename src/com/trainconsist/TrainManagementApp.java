@@ -1,7 +1,7 @@
 package com.trainconsist;
 
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TrainManagementApp {
 
@@ -11,23 +11,19 @@ public class TrainManagementApp {
         System.out.println("   Train Consist Management App");
         System.out.println("=====================================");
 
-        // Create LinkedHashSet to store bogies
-        Set<String> trainFormation = new LinkedHashSet<>();
+        // Create HashMap to store bogie and capacity
+        Map<String, Integer> bogieCapacity = new HashMap<>();
 
-        // Add bogies
-        trainFormation.add("Engine");
-        trainFormation.add("Sleeper");
-        trainFormation.add("Cargo");
-        trainFormation.add("Guard");
+        // Add bogie-capacity pairs
+        bogieCapacity.put("Sleeper", 72);
+        bogieCapacity.put("AC Chair", 56);
+        bogieCapacity.put("First Class", 24);
 
-        // Attempt to add duplicate bogie
-        trainFormation.add("Sleeper");
+        // Display all bogies with capacities
+        System.out.println("\nBogie Capacity Details:");
 
-        // Display train formation
-        System.out.println("\nTrain Formation:");
-        System.out.println(trainFormation);
-
-        // Display total bogies
-        System.out.println("\nTotal Bogies : " + trainFormation.size());
+        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue() + " Seats");
+        }
     }
 }
