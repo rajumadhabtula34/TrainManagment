@@ -4,21 +4,25 @@ public class TrainManagementApp {
 
     public static void main(String[] args) {
 
+        GoodsBogie bogie = new GoodsBogie("Rectangular");
+
         try {
 
-            Bogie sleeper = new Bogie("Sleeper", 72);
-            System.out.println(sleeper);
-
-            Bogie acChair = new Bogie("AC Chair", -10);
-            System.out.println(acChair);
+            bogie.assignCargo("Petroleum");
 
         }
-        catch (InvalidCapacityException e) {
+        catch (CargoSafetyException e) {
 
-            System.out.println(e.getMessage());
+            System.out.println("Error : " + e.getMessage());
+
+        }
+        finally {
+
+            System.out.println("Cargo Assignment Process Completed.");
 
         }
 
         System.out.println("Program Continues...");
     }
+
 }
