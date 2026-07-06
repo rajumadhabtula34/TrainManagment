@@ -1,52 +1,51 @@
-# Train Consist Management App - UC6
+# Train Consist Management App - UC7
 
-## Use Case 6: Map Bogie to Capacity (HashMap)
+## Use Case 7: Sort Bogies by Capacity (Comparator)
 
 ### Objective
 
-The objective of this use case is to associate each passenger bogie with its seating capacity using Java's `HashMap`. This demonstrates how key–value pairs can be used to model real-world relationships efficiently.
+The objective of this use case is to sort passenger bogies based on their seating capacity using Java's `Comparator` interface. The application models each bogie as an object and applies custom sorting logic to arrange bogies in ascending order of capacity.
 
 ### Problem Statement
 
-A railway system requires more than just the names of bogies. Each bogie must also store its seating capacity. By using a `HashMap`, each bogie name is mapped directly to its corresponding capacity, enabling fast retrieval and efficient data management.
+In a railway system, passenger bogies have different seating capacities. To support planning and reporting, the system should sort bogies by their capacity rather than displaying them in the order they were added.
 
 ### Concepts Used
 
-* Map Interface
-* HashMap
-* put()
-* entrySet()
-* Map.Entry
-* Key–Value Mapping
+* Custom Class
+* List Collection
+* Comparator Interface
+* Comparator.comparingInt()
+* Method Reference
+* sort() Method
 
 ### Requirements
 
-* Create a `HashMap<String, Integer>`.
-* Store the following mappings:
+* Create a `Bogie` class with `name` and `capacity` fields.
+* Create a `List<Bogie>`.
+* Add:
 
-  * Sleeper → 72
-  * AC Chair → 56
-  * First Class → 24
-* Iterate through the map using `entrySet()`.
-* Display each bogie along with its seating capacity.
+  * Sleeper (72)
+  * AC Chair (56)
+  * First Class (24)
+* Sort the list using `Comparator.comparingInt()`.
+* Display the sorted bogies.
 
 ### Expected Output
 
 ```text
-Bogie Capacity Details:
-Sleeper -> 72 Seats
-AC Chair -> 56 Seats
-First Class -> 24 Seats
+Passenger Bogies Sorted by Capacity:
+First Class - 24 Seats
+AC Chair - 56 Seats
+Sleeper - 72 Seats
 ```
-
-> **Note:** The order of output may vary because `HashMap` does not maintain insertion order.
 
 ### Learning Outcomes
 
-* Understand the `Map` interface and `HashMap`.
-* Learn how to store and retrieve key–value pairs.
-* Iterate over a map using `entrySet()`.
-* Model real-world data relationships using maps.
+* Understand custom object collections.
+* Learn to sort objects using `Comparator`.
+* Use method references for cleaner code.
+* Apply business rules through custom sorting.
 
 ### Author
 
