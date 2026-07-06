@@ -1,47 +1,43 @@
 package com.trainconsist;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TrainManagementApp {
 
     public static void main(String[] args) {
 
-        String[] bogieIds = {
-                "BG305",
-                "BG101",
-                "BG450",
-                "BG210",
-                "BG125"
-        };
+        List<String> bogies = new ArrayList<>();
 
-        // Binary Search requires sorted data
-        Arrays.sort(bogieIds);
+        try {
 
-        String searchId = "BG210";
+            searchBogie(bogies, "BG210");
 
-        int low = 0;
-        int high = bogieIds.length - 1;
+        } catch (IllegalStateException e) {
+
+            System.out.println("Error : " + e.getMessage());
+
+        }
+
+        System.out.println("Program Continues...");
+    }
+
+    public static void searchBogie(List<String> bogies, String searchId) {
+
+        if (bogies.isEmpty()) {
+
+            throw new IllegalStateException(
+                    "Train consist is empty. Search cannot be performed.");
+        }
 
         boolean found = false;
 
-        while (low <= high) {
+        for (String id : bogies) {
 
-            int mid = (low + high) / 2;
-
-            int result = bogieIds[mid].compareTo(searchId);
-
-            if (result == 0) {
+            if (id.equals(searchId)) {
 
                 found = true;
                 break;
-
-            } else if (result < 0) {
-
-                low = mid + 1;
-
-            } else {
-
-                high = mid - 1;
             }
         }
 
@@ -52,7 +48,6 @@ public class TrainManagementApp {
         } else {
 
             System.out.println(searchId + " Not Found.");
-
         }
     }
 }

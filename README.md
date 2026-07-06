@@ -1,38 +1,38 @@
-# Train Consist Management App - UC19
+# Train Consist Management App - UC20
 
-## Use Case 19: Binary Search for Bogie ID
+## Use Case 20: Exception Handling During Search Operations
 
 ### Objective
 
-Efficiently search for a bogie ID using the Binary Search algorithm on a sorted array.
+Prevent searching when the train has no bogies by validating the train state before executing the search.
 
 ### Concepts Used
 
-- Binary Search
-- Arrays.sort()
-- compareTo()
-- Divide and Conquer
-- Time Complexity O(log n)
+- IllegalStateException
+- Defensive Programming
+- Fail-Fast Principle
+- isEmpty()
+- Runtime Exception
+- try-catch
 
 ### Requirements
 
-- Create an array of bogie IDs.
-- Sort the array using Arrays.sort().
-- Initialize low and high indexes.
-- Calculate the middle index.
-- Compare using compareTo().
-- Adjust the search range.
-- Display whether the bogie ID is found.
+- Create an empty bogie collection.
+- Check whether the collection is empty.
+- Throw IllegalStateException if no bogies exist.
+- Display a meaningful error message.
+- Continue program execution after handling the exception.
 
 ### Expected Output
 
 ```text
-BG210 Found.
+Error : Train consist is empty. Search cannot be performed.
+Program Continues...
 ```
 
 ### Learning Outcomes
 
-- Understand Binary Search.
-- Learn why sorting is required before Binary Search.
-- Use compareTo() for String comparison.
-- Compare Binary Search with Linear Search.
+- Learn defensive programming.
+- Understand when to use IllegalStateException.
+- Prevent invalid operations before they execute.
+- Apply fail-fast validation in real-world applications.
