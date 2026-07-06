@@ -1,27 +1,40 @@
-# Train Consist Management App - UC15
+# Train Consist Management App - UC16
 
-## Use Case 15: Safe Cargo Assignment Using try-catch-finally
+## Use Case 16: Sort Passenger Bogie Capacities using Bubble Sort
 
 ### Objective
 
-The objective of this use case is to safely handle runtime cargo assignment failures using a custom runtime exception and structured exception handling.
+Sort passenger bogie capacities manually using the Bubble Sort algorithm without using Java's built-in sorting methods.
 
 ### Concepts Used
 
-- Runtime Exception
-- Custom Runtime Exception
-- throw
-- try
-- catch
-- finally
+- Arrays
+- Nested Loops
+- Bubble Sort
+- Swapping
+- Time Complexity
 
 ### Requirements
 
-- Create a custom runtime exception `CargoSafetyException`.
-- Validate cargo assignment.
-- Prevent petroleum from being assigned to rectangular bogies.
-- Catch the exception.
-- Execute cleanup logic using `finally`.
-- Continue program execution.
+- Create an integer array of passenger capacities.
+- Compare adjacent elements.
+- Swap when the left element is greater than the right element.
+- Repeat until the array is sorted.
+- Do not use Arrays.sort() or Collections.sort().
 
 ### Expected Output
+
+```text
+Before Sorting:
+72 56 24 80 40
+
+After Sorting:
+24 40 56 72 80
+```
+
+### Learning Outcomes
+
+- Understand how sorting works internally.
+- Learn comparison-based sorting.
+- Build algorithmic thinking.
+- Prepare for optimized sorting algorithms.

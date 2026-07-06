@@ -4,25 +4,37 @@ public class TrainManagementApp {
 
     public static void main(String[] args) {
 
-        GoodsBogie bogie = new GoodsBogie("Rectangular");
+        int[] capacities = {72, 56, 24, 80, 40};
 
-        try {
+        System.out.println("Before Sorting:");
 
-            bogie.assignCargo("Petroleum");
+        printArray(capacities);
 
+        // Bubble Sort
+        for (int i = 0; i < capacities.length - 1; i++) {
+
+            for (int j = 0; j < capacities.length - 1 - i; j++) {
+
+                if (capacities[j] > capacities[j + 1]) {
+
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
+            }
         }
-        catch (CargoSafetyException e) {
 
-            System.out.println("Error : " + e.getMessage());
+        System.out.println("\nAfter Sorting:");
 
-        }
-        finally {
-
-            System.out.println("Cargo Assignment Process Completed.");
-
-        }
-
-        System.out.println("Program Continues...");
+        printArray(capacities);
     }
 
+    public static void printArray(int[] capacities) {
+
+        for (int capacity : capacities) {
+            System.out.print(capacity + " ");
+        }
+
+        System.out.println();
+    }
 }
