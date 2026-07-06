@@ -7,27 +7,44 @@ public class TrainManagementApp {
 
     public static void main(String[] args) {
 
-        System.out.println("=====================================");
-        System.out.println("   Train Consist Management App");
-        System.out.println("=====================================");
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Create list of goods bogies
-        List<GoodsBogie> goodsBogies = new ArrayList<>();
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("General", 90));
+        bogies.add(new Bogie("Luxury", 40));
 
-        goodsBogies.add(new GoodsBogie("Rectangular", "Coal"));
-        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
-        goodsBogies.add(new GoodsBogie("Rectangular", "Cement"));
+        // ---------------- Loop ----------------
 
-        // Safety validation
-        boolean safe = goodsBogies.stream()
-                .allMatch(bogie ->
-                        !bogie.getShape().equals("Cylindrical")
-                        || bogie.getCargo().equals("Petroleum"));
+        long startLoop = System.nanoTime();
 
-        if (safe) {
-            System.out.println("\nTrain is Safety Compliant.");
-        } else {
-            System.out.println("\nTrain is NOT Safety Compliant.");
+        int totalLoop = 0;
+
+        for (Bogie bogie : bogies) {
+            totalLoop += bogie.getCapacity();
         }
+
+        long endLoop = System.nanoTime();
+
+        // ---------------- Stream ----------------
+
+        long startStream = System.nanoTime();
+
+        int totalStream = bogies.stream()
+                                .mapToInt(Bogie::getCapacity)
+                                .sum();
+
+        long endStream = System.nanoTime();
+
+        System.out.println("Loop Total Capacity : " + totalLoop);
+        System.out.println("Loop Time : "
+                + (endLoop - startLoop) + " ns");
+
+        System.out.println();
+
+        System.out.println("Stream Total Capacity : " + totalStream);
+        System.out.println("Stream Time : "
+                + (endStream - startStream) + " ns");
     }
 }
