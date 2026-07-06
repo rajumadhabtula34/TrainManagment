@@ -1,39 +1,38 @@
-# Train Consist Management App - UC17
+# Train Consist Management App - UC18
 
-## Use Case 17: Sort Bogie Names Using Arrays.sort()
+## Use Case 18: Linear Search for Bogie ID
 
 ### Objective
 
-Sort bogie type names alphabetically using Java's built-in `Arrays.sort()` method.
+Search a specific bogie ID from an unsorted array using the Linear Search algorithm.
 
 ### Concepts Used
 
-- Arrays.sort()
-- Arrays.toString()
-- String Arrays
-- Natural Ordering
-- Built-in Sorting Algorithms
+- Arrays
+- Linear Search
+- Enhanced for-loop
+- equals()
+- break
+- Boolean Flag
 
 ### Requirements
 
-- Create an array of bogie names.
-- Use `Arrays.sort()` to sort the array.
-- Do not implement manual sorting.
-- Display the sorted array using `Arrays.toString()`.
+- Create an array of bogie IDs.
+- Search for a given bogie ID.
+- Traverse the array sequentially.
+- Compare IDs using equals().
+- Stop searching when a match is found.
+- Display whether the bogie exists.
 
 ### Expected Output
 
 ```text
-Before Sorting:
-[Sleeper, AC Chair, First Class, General, Pantry Car]
-
-After Sorting:
-[AC Chair, First Class, General, Pantry Car, Sleeper]
+BG210 Found.
 ```
 
 ### Learning Outcomes
 
-- Learn Java's built-in sorting utilities.
-- Understand natural ordering of strings.
-- Compare manual sorting (Bubble Sort) with optimized library methods.
-- Write cleaner and more maintainable code.
+- Understand sequential searching.
+- Learn how Linear Search works on unsorted data.
+- Use boolean flags and break statements.
+- Prepare for Binary Search in UC19.

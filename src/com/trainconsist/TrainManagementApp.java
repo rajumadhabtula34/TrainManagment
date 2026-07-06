@@ -1,26 +1,39 @@
 package com.trainconsist;
 
-import java.util.Arrays;
-
 public class TrainManagementApp {
 
     public static void main(String[] args) {
 
-        String[] bogieNames = {
-                "Sleeper",
-                "AC Chair",
-                "First Class",
-                "General",
-                "Pantry Car"
+        String[] bogieIds = {
+                "BG101",
+                "BG305",
+                "BG210",
+                "BG450",
+                "BG125"
         };
 
-        System.out.println("Before Sorting:");
-        System.out.println(Arrays.toString(bogieNames));
+        String searchId = "BG210";
 
-        // Built-in Sorting
-        Arrays.sort(bogieNames);
+        boolean found = false;
 
-        System.out.println("\nAfter Sorting:");
-        System.out.println(Arrays.toString(bogieNames));
+        for (String id : bogieIds) {
+
+            if (id.equals(searchId)) {
+
+                found = true;
+                break;
+
+            }
+        }
+
+        if (found) {
+
+            System.out.println(searchId + " Found.");
+
+        } else {
+
+            System.out.println(searchId + " Not Found.");
+
+        }
     }
 }
