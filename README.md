@@ -1,45 +1,57 @@
-# Train Consist Management App - UC3
+# Train Consist Management App - UC4
 
-## Use Case 3: Track Unique Bogie IDs (HashSet)
+## Use Case 4: Maintain Ordered Bogie IDs (LinkedList)
 
 ### Objective
 
-The objective of this use case is to ensure that every bogie has a unique identification number. The application uses Java's `HashSet` collection, which automatically prevents duplicate values from being stored.
+The objective of this use case is to maintain the train consist in its physical order using Java's `LinkedList`. The application demonstrates how to insert and remove bogies efficiently while preserving the sequence of the train.
 
 ### Problem Statement
 
-In a railway system, every bogie must have a unique ID. Using a `List` allows duplicate IDs, which can lead to inconsistent train records. To solve this problem, a `HashSet` is used to enforce uniqueness.
+A railway train consists of bogies connected in a specific order. Unlike `HashSet`, which does not maintain ordering, `LinkedList` preserves the sequence and allows efficient insertion and deletion of bogies from the beginning, middle, or end of the train.
 
 ### Concepts Used
 
-* Set Interface
-* HashSet
+* LinkedList
 * add()
-* size()
-* Automatic Duplicate Elimination
+* add(index, element)
+* removeFirst()
+* removeLast()
+* Order Preservation
 
 ### Requirements
 
-* Create a `HashSet<String>` to store bogie IDs.
-* Add bogie IDs:
+* Create a `LinkedList<String>` to represent the train consist.
+* Add the following bogies:
 
-  * BG101
-  * BG102
-  * BG103
-* Intentionally add duplicate IDs.
-* Display the final set of unique bogie IDs.
-* Display the total number of unique bogies.
+  * Engine
+  * Sleeper
+  * AC
+  * Cargo
+  * Guard
+* Insert **Pantry Car** at index `2`.
+* Remove the first and last bogies.
+* Display the final ordered train consist.
 
 ### Expected Output
 
-The duplicate IDs are ignored automatically, leaving only unique bogie IDs in the collection.
+```text
+Initial Train Consist:
+[Engine, Sleeper, AC, Cargo, Guard]
+
+After Adding Pantry Car:
+[Engine, Sleeper, Pantry Car, AC, Cargo, Guard]
+
+Final Train Consist:
+[Sleeper, Pantry Car, AC, Cargo]
+```
 
 ### Learning Outcomes
 
-* Understand the difference between `List` and `Set`.
-* Learn how `HashSet` automatically removes duplicates.
-* Understand that `HashSet` does not preserve insertion order.
-* Learn when to use `HashSet` in real-world applications.
+* Understand how `LinkedList` stores elements.
+* Learn efficient insertion and deletion operations.
+* Understand when `LinkedList` is preferred over `ArrayList`.
+* Model the real-world train formation using a node-based collection.
 
 ### Author
 
