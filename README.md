@@ -1,30 +1,37 @@
-# Train Consist Management App - UC1
+# Train Consist Management App - UC2
 
-## Use Case 1: Initialize Train and Display Consist Summary
+## Use Case 2: Add Passenger Bogies to Train (ArrayList Operations)
 
 ### Objective
 
-The objective of this use case is to initialize the Train Consist Management App and display the initial state of the train. The application creates an empty train consist using an `ArrayList` and displays the initial number of bogies.
+The objective of this use case is to manage passenger bogies dynamically using Java's `ArrayList`. The application demonstrates how to add, remove, and search for bogies while maintaining their insertion order.
 
 ### Problem Statement
 
-A railway system needs an application to manage the train consist. Before adding passenger or goods bogies, the system should initialize an empty train consist and display its current status.
+After initializing the train consist, the railway system should allow passenger bogies to be attached and detached dynamically. The system should also verify whether a particular bogie exists before performing further operations.
 
 ### Concepts Used
 
-* Java Class
-* `main()` Method
-* `List` Interface
-* `ArrayList`
-* `System.out.println()`
-* `size()` Method
+* List Interface
+* ArrayList
+* add()
+* remove()
+* contains()
+* Dynamic Collections
+* CRUD Operations
 
 ### Requirements
 
-* Create a Java application.
-* Display a welcome message.
-* Initialize an empty `ArrayList` to represent the train consist.
-* Display the initial bogie count using the `size()` method.
+* Create an `ArrayList<String>` to store passenger bogies.
+* Add the following bogies:
+
+  * Sleeper
+  * AC Chair
+  * First Class
+* Display the list.
+* Remove **AC Chair** from the list.
+* Check whether **Sleeper** exists using `contains()`.
+* Display the final train consist.
 
 ### Expected Output
 
@@ -32,16 +39,25 @@ A railway system needs an application to manage the train consist. Before adding
 =====================================
    Train Consist Management App
 =====================================
-Train consist initialized successfully.
-Initial Bogie Count : 0
+
+Passenger Bogies:
+[Sleeper, AC Chair, First Class]
+
+After Removing AC Chair:
+[Sleeper, First Class]
+
+Sleeper bogie is available.
+
+Final Train Consist:
+[Sleeper, First Class]
 ```
 
-### Learning Outcome
+### Learning Outcomes
 
-* Understand the entry point of a Java application.
-* Learn how to create dynamic collections using `ArrayList`.
-* Understand the `List` interface and its implementation.
-* Learn how to determine the number of elements using the `size()` method.
+* Understand dynamic collections in Java.
+* Perform CRUD operations using `ArrayList`.
+* Learn how `add()`, `remove()`, and `contains()` work.
+* Understand insertion order preservation in `ArrayList`.
 
 ### Author
 
