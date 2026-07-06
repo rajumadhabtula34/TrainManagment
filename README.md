@@ -1,53 +1,53 @@
-# Train Consist Management App - UC8
+# Train Consist Management App - UC9
 
-## Use Case 8: Filter Passenger Bogies Using Streams
+## Use Case 9: Group Bogies by Type (Collectors.groupingBy)
 
 ### Objective
 
-The objective of this use case is to filter passenger bogies based on their seating capacity using the Java Stream API. The application demonstrates a functional programming approach by selecting only those bogies that satisfy a given condition.
+The objective of this use case is to group bogies into categories using Java Stream API and `Collectors.groupingBy()`. The application organizes bogies into a `Map`, where each key represents a bogie type and the corresponding value is a list of bogies belonging to that category.
 
 ### Problem Statement
 
-Railway administrators often need to identify only high-capacity passenger bogies for planning and reporting. Instead of using traditional loops, Java Streams provide a concise and readable way to filter data based on business rules.
+Railway administrators often need to organize bogies by category, such as Passenger and Goods, instead of viewing a flat list. Grouping improves reporting and data analysis by presenting related bogies together.
 
 ### Concepts Used
 
 * Stream API
-* stream()
-* filter()
+* Collectors.groupingBy()
+* Map
+* List
 * Lambda Expressions
-* collect()
-* Collectors.toList()
-* forEach()
 * Method References
+* forEach()
 
 ### Requirements
 
-* Reuse the `Bogie` class.
+* Create a `Bogie` class with `name`, `type`, and `capacity`.
 * Create a `List<Bogie>`.
-* Add:
-
-  * Sleeper (72)
-  * AC Chair (56)
-  * First Class (24)
-* Filter bogies with capacity greater than **60**.
-* Store the filtered result in a new list.
-* Display the filtered bogies.
+* Add passenger and goods bogies.
+* Group bogies by type using `Collectors.groupingBy()`.
+* Store the result in `Map<String, List<Bogie>>`.
+* Display the grouped bogies.
 
 ### Expected Output
 
 ```text
-Passenger Bogies with Capacity > 60:
-Sleeper - 72 Seats
+Passenger :
+Sleeper (72 Seats)
+AC Chair (56 Seats)
+First Class (24 Seats)
+
+Goods :
+Coal Wagon (0 Seats)
+Oil Tanker (0 Seats)
 ```
 
 ### Learning Outcomes
 
-* Understand the Java Stream API.
-* Learn to filter collections using `filter()`.
-* Use lambda expressions for concise business logic.
-* Convert streams back to collections using `Collectors.toList()`.
-* Improve code readability through functional programming.
+* Understand how `Collectors.groupingBy()` works.
+* Learn to transform a flat list into grouped data.
+* Work with `Map<String, List<T>>`.
+* Use Stream API for structured data processing.
 
 ### Author
 
