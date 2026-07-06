@@ -1,6 +1,7 @@
 package com.trainconsist;
 
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class TrainManagementApp {
 
@@ -10,32 +11,23 @@ public class TrainManagementApp {
         System.out.println("   Train Consist Management App");
         System.out.println("=====================================");
 
-        // Create LinkedList to represent train consist
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // Create LinkedHashSet to store bogies
+        Set<String> trainFormation = new LinkedHashSet<>();
 
         // Add bogies
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        System.out.println("\nInitial Train Consist:");
-        System.out.println(trainConsist);
+        // Attempt to add duplicate bogie
+        trainFormation.add("Sleeper");
 
-        // Insert Pantry Car at index 2
-        trainConsist.add(2, "Pantry Car");
+        // Display train formation
+        System.out.println("\nTrain Formation:");
+        System.out.println(trainFormation);
 
-        System.out.println("\nAfter Adding Pantry Car:");
-        System.out.println(trainConsist);
-
-        // Remove first bogie
-        trainConsist.removeFirst();
-
-        // Remove last bogie
-        trainConsist.removeLast();
-
-        System.out.println("\nFinal Train Consist:");
-        System.out.println(trainConsist);
+        // Display total bogies
+        System.out.println("\nTotal Bogies : " + trainFormation.size());
     }
 }

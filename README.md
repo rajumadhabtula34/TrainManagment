@@ -1,57 +1,52 @@
-# Train Consist Management App - UC4
+# Train Consist Management App - UC5
 
-## Use Case 4: Maintain Ordered Bogie IDs (LinkedList)
+## Use Case 5: Preserve Insertion Order of Bogies (LinkedHashSet)
 
 ### Objective
 
-The objective of this use case is to maintain the train consist in its physical order using Java's `LinkedList`. The application demonstrates how to insert and remove bogies efficiently while preserving the sequence of the train.
+The objective of this use case is to maintain the train formation in the order in which bogies are attached while preventing duplicate entries. The application uses Java's `LinkedHashSet`, which combines the uniqueness of a `Set` with the insertion-order preservation of a linked structure.
 
 ### Problem Statement
 
-A railway train consists of bogies connected in a specific order. Unlike `HashSet`, which does not maintain ordering, `LinkedList` preserves the sequence and allows efficient insertion and deletion of bogies from the beginning, middle, or end of the train.
+In a railway system, each bogie should appear only once in the train formation. At the same time, the physical attachment order of bogies must be preserved. A `LinkedHashSet` satisfies both requirements by automatically removing duplicates and maintaining insertion order.
 
 ### Concepts Used
 
-* LinkedList
+* Set Interface
+* LinkedHashSet
 * add()
-* add(index, element)
-* removeFirst()
-* removeLast()
-* Order Preservation
+* size()
+* Automatic Duplicate Elimination
+* Insertion Order Preservation
 
 ### Requirements
 
-* Create a `LinkedList<String>` to represent the train consist.
+* Create a `LinkedHashSet<String>` to represent the train formation.
 * Add the following bogies:
 
   * Engine
   * Sleeper
-  * AC
   * Cargo
   * Guard
-* Insert **Pantry Car** at index `2`.
-* Remove the first and last bogies.
-* Display the final ordered train consist.
+* Attempt to add a duplicate bogie (`Sleeper`).
+* Display the final train formation.
+* Verify that duplicate bogies are not stored.
 
 ### Expected Output
 
 ```text
-Initial Train Consist:
-[Engine, Sleeper, AC, Cargo, Guard]
+Train Formation:
+[Engine, Sleeper, Cargo, Guard]
 
-After Adding Pantry Car:
-[Engine, Sleeper, Pantry Car, AC, Cargo, Guard]
-
-Final Train Consist:
-[Sleeper, Pantry Car, AC, Cargo]
+Total Bogies : 4
 ```
 
 ### Learning Outcomes
 
-* Understand how `LinkedList` stores elements.
-* Learn efficient insertion and deletion operations.
-* Understand when `LinkedList` is preferred over `ArrayList`.
-* Model the real-world train formation using a node-based collection.
+* Understand the difference between `HashSet` and `LinkedHashSet`.
+* Learn how `LinkedHashSet` preserves insertion order.
+* Prevent duplicate entries automatically.
+* Model a train formation that is both unique and ordered.
 
 ### Author
 
