@@ -1,48 +1,33 @@
 package com.trainconsist;
 
-import java.util.Scanner;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TrainManagementApp {
 
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
-
         System.out.println("=====================================");
         System.out.println("   Train Consist Management App");
         System.out.println("=====================================");
 
-        // Read input
-        System.out.print("Enter Train ID: ");
-        String trainId = scanner.nextLine();
+        // Create list of goods bogies
+        List<GoodsBogie> goodsBogies = new ArrayList<>();
 
-        System.out.print("Enter Cargo Code: ");
-        String cargoCode = scanner.nextLine();
+        goodsBogies.add(new GoodsBogie("Rectangular", "Coal"));
+        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        goodsBogies.add(new GoodsBogie("Rectangular", "Cement"));
 
-        // Regex patterns
-        Pattern trainPattern = Pattern.compile("TRN-\\d{4}");
-        Pattern cargoPattern = Pattern.compile("PET-[A-Z]{2}");
+        // Safety validation
+        boolean safe = goodsBogies.stream()
+                .allMatch(bogie ->
+                        !bogie.getShape().equals("Cylindrical")
+                        || bogie.getCargo().equals("Petroleum"));
 
-        // Create Matchers
-        Matcher trainMatcher = trainPattern.matcher(trainId);
-        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
-
-        // Validate Train ID
-        if (trainMatcher.matches()) {
-            System.out.println("Valid Train ID");
+        if (safe) {
+            System.out.println("\nTrain is Safety Compliant.");
         } else {
-            System.out.println("Invalid Train ID");
+            System.out.println("\nTrain is NOT Safety Compliant.");
         }
-
-        // Validate Cargo Code
-        if (cargoMatcher.matches()) {
-            System.out.println("Valid Cargo Code");
-        } else {
-            System.out.println("Invalid Cargo Code");
-        }
-
-        scanner.close();
     }
 }

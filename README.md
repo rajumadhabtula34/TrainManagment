@@ -1,60 +1,49 @@
-# Train Consist Management App - UC11
+# Train Consist Management App - UC12
 
-## Use Case 11: Validate Train ID & Cargo Code (Regex)
+## Use Case 12: Safety Compliance Check for Goods Bogies
 
 ### Objective
 
-The objective of this use case is to validate Train IDs and Cargo Codes using Java Regular Expressions (Regex). The application ensures that user input follows predefined formats before processing.
+The objective of this use case is to validate railway safety rules for goods bogies using Java Stream API. The application checks whether every goods bogie satisfies the business rule that only cylindrical bogies may carry petroleum.
 
 ### Problem Statement
 
-In a railway management system, Train IDs and Cargo Codes must follow standard formats to maintain data integrity. Invalid formats can lead to incorrect records and operational issues. This use case validates input using `Pattern` and `Matcher`.
+In railway logistics, different bogie shapes are designed for different cargo types. A cylindrical bogie carrying anything other than petroleum violates safety regulations. This use case validates all goods bogies using `allMatch()`.
 
 ### Concepts Used
 
-* Regular Expressions (Regex)
-* Pattern
-* Matcher
-* matches()
-* Scanner
-* Input Validation
+* Stream API
+* allMatch()
+* Lambda Expressions
+* Boolean Logic
+* Business Rule Validation
 
 ### Requirements
 
-* Read Train ID from the user.
-* Read Cargo Code from the user.
-* Validate Train ID using the regex `TRN-\\d{4}`.
-* Validate Cargo Code using the regex `PET-[A-Z]{2}`.
-* Display whether each input is valid or invalid.
+* Create a `GoodsBogie` class with `shape` and `cargo`.
+* Create a `List<GoodsBogie>`.
+* Add multiple goods bogies.
+* Use `allMatch()` to verify that every cylindrical bogie carries petroleum.
+* Display whether the train is safety compliant.
 
 ### Expected Output
 
-#### Valid Input
-
 ```text
-Enter Train ID: TRN-1234
-Enter Cargo Code: PET-AB
-
-Valid Train ID
-Valid Cargo Code
+Train is Safety Compliant.
 ```
 
-#### Invalid Input
+If a cylindrical bogie carries any cargo other than petroleum, the application displays:
 
 ```text
-Enter Train ID: TRAIN12
-Enter Cargo Code: PET-123
-
-Invalid Train ID
-Invalid Cargo Code
+Train is NOT Safety Compliant.
 ```
 
 ### Learning Outcomes
 
-* Understand Regular Expressions in Java.
-* Learn how to use `Pattern` and `Matcher`.
-* Validate user input before processing.
-* Improve application reliability through format enforcement.
+* Understand the purpose of `allMatch()`.
+* Apply business rules using lambda expressions.
+* Validate collections without manual loops.
+* Learn declarative programming with the Stream API.
 
 ### Author
 
