@@ -1,7 +1,7 @@
 package com.trainconsist;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class TrainManagementApp {
 
@@ -11,31 +11,23 @@ public class TrainManagementApp {
         System.out.println("   Train Consist Management App");
         System.out.println("=====================================");
 
-        // Create a dynamic list for passenger bogies
-        List<String> passengerBogies = new ArrayList<>();
+        // Create a HashSet to store unique bogie IDs
+        Set<String> bogieIds = new HashSet<>();
 
-        // Add passenger bogies
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+        // Add bogie IDs
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG103");
 
-        System.out.println("\nPassenger Bogies:");
-        System.out.println(passengerBogies);
+        // Add duplicate IDs
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
 
-        // Remove one bogie
-        passengerBogies.remove("AC Chair");
+        // Display unique bogie IDs
+        System.out.println("\nUnique Bogie IDs:");
+        System.out.println(bogieIds);
 
-        System.out.println("\nAfter Removing AC Chair:");
-        System.out.println(passengerBogies);
-
-        // Check whether Sleeper exists
-        if (passengerBogies.contains("Sleeper")) {
-            System.out.println("\nSleeper bogie is available.");
-        } else {
-            System.out.println("\nSleeper bogie is not available.");
-        }
-
-        System.out.println("\nFinal Train Consist:");
-        System.out.println(passengerBogies);
+        // Display total unique IDs
+        System.out.println("\nTotal Unique Bogies : " + bogieIds.size());
     }
 }

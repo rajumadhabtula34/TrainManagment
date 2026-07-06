@@ -1,63 +1,45 @@
-# Train Consist Management App - UC2
+# Train Consist Management App - UC3
 
-## Use Case 2: Add Passenger Bogies to Train (ArrayList Operations)
+## Use Case 3: Track Unique Bogie IDs (HashSet)
 
 ### Objective
 
-The objective of this use case is to manage passenger bogies dynamically using Java's `ArrayList`. The application demonstrates how to add, remove, and search for bogies while maintaining their insertion order.
+The objective of this use case is to ensure that every bogie has a unique identification number. The application uses Java's `HashSet` collection, which automatically prevents duplicate values from being stored.
 
 ### Problem Statement
 
-After initializing the train consist, the railway system should allow passenger bogies to be attached and detached dynamically. The system should also verify whether a particular bogie exists before performing further operations.
+In a railway system, every bogie must have a unique ID. Using a `List` allows duplicate IDs, which can lead to inconsistent train records. To solve this problem, a `HashSet` is used to enforce uniqueness.
 
 ### Concepts Used
 
-* List Interface
-* ArrayList
+* Set Interface
+* HashSet
 * add()
-* remove()
-* contains()
-* Dynamic Collections
-* CRUD Operations
+* size()
+* Automatic Duplicate Elimination
 
 ### Requirements
 
-* Create an `ArrayList<String>` to store passenger bogies.
-* Add the following bogies:
+* Create a `HashSet<String>` to store bogie IDs.
+* Add bogie IDs:
 
-  * Sleeper
-  * AC Chair
-  * First Class
-* Display the list.
-* Remove **AC Chair** from the list.
-* Check whether **Sleeper** exists using `contains()`.
-* Display the final train consist.
+  * BG101
+  * BG102
+  * BG103
+* Intentionally add duplicate IDs.
+* Display the final set of unique bogie IDs.
+* Display the total number of unique bogies.
 
 ### Expected Output
 
-```
-=====================================
-   Train Consist Management App
-=====================================
-
-Passenger Bogies:
-[Sleeper, AC Chair, First Class]
-
-After Removing AC Chair:
-[Sleeper, First Class]
-
-Sleeper bogie is available.
-
-Final Train Consist:
-[Sleeper, First Class]
-```
+The duplicate IDs are ignored automatically, leaving only unique bogie IDs in the collection.
 
 ### Learning Outcomes
 
-* Understand dynamic collections in Java.
-* Perform CRUD operations using `ArrayList`.
-* Learn how `add()`, `remove()`, and `contains()` work.
-* Understand insertion order preservation in `ArrayList`.
+* Understand the difference between `List` and `Set`.
+* Learn how `HashSet` automatically removes duplicates.
+* Understand that `HashSet` does not preserve insertion order.
+* Learn when to use `HashSet` in real-world applications.
 
 ### Author
 
