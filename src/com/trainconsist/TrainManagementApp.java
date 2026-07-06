@@ -1,28 +1,47 @@
 package com.trainconsist;
 
+import java.util.Arrays;
+
 public class TrainManagementApp {
 
     public static void main(String[] args) {
 
         String[] bogieIds = {
-                "BG101",
                 "BG305",
-                "BG210",
+                "BG101",
                 "BG450",
+                "BG210",
                 "BG125"
         };
 
+        // Binary Search requires sorted data
+        Arrays.sort(bogieIds);
+
         String searchId = "BG210";
+
+        int low = 0;
+        int high = bogieIds.length - 1;
 
         boolean found = false;
 
-        for (String id : bogieIds) {
+        while (low <= high) {
 
-            if (id.equals(searchId)) {
+            int mid = (low + high) / 2;
+
+            int result = bogieIds[mid].compareTo(searchId);
+
+            if (result == 0) {
 
                 found = true;
                 break;
 
+            } else if (result < 0) {
+
+                low = mid + 1;
+
+            } else {
+
+                high = mid - 1;
             }
         }
 

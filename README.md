@@ -1,28 +1,28 @@
-# Train Consist Management App - UC18
+# Train Consist Management App - UC19
 
-## Use Case 18: Linear Search for Bogie ID
+## Use Case 19: Binary Search for Bogie ID
 
 ### Objective
 
-Search a specific bogie ID from an unsorted array using the Linear Search algorithm.
+Efficiently search for a bogie ID using the Binary Search algorithm on a sorted array.
 
 ### Concepts Used
 
-- Arrays
-- Linear Search
-- Enhanced for-loop
-- equals()
-- break
-- Boolean Flag
+- Binary Search
+- Arrays.sort()
+- compareTo()
+- Divide and Conquer
+- Time Complexity O(log n)
 
 ### Requirements
 
 - Create an array of bogie IDs.
-- Search for a given bogie ID.
-- Traverse the array sequentially.
-- Compare IDs using equals().
-- Stop searching when a match is found.
-- Display whether the bogie exists.
+- Sort the array using Arrays.sort().
+- Initialize low and high indexes.
+- Calculate the middle index.
+- Compare using compareTo().
+- Adjust the search range.
+- Display whether the bogie ID is found.
 
 ### Expected Output
 
@@ -32,7 +32,7 @@ BG210 Found.
 
 ### Learning Outcomes
 
-- Understand sequential searching.
-- Learn how Linear Search works on unsorted data.
-- Use boolean flags and break statements.
-- Prepare for Binary Search in UC19.
+- Understand Binary Search.
+- Learn why sorting is required before Binary Search.
+- Use compareTo() for String comparison.
+- Compare Binary Search with Linear Search.
