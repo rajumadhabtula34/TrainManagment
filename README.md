@@ -1,118 +1,48 @@
-# Train Consist Management App
+# Train Consist Management App - UC1
 
-## Overview
+## Use Case 1: Initialize Train and Display Consist Summary
 
-The **Train Consist Management App** is a console-based Java application that simulates how a railway system manages a train's consist (the collection of bogies attached to an engine). The project is designed to demonstrate Core Java concepts, Java Collections Framework, Stream API, Exception Handling, Regular Expressions, and fundamental Data Structures & Algorithms through realistic railway management scenarios.
+### Objective
 
-Each use case introduces a new Java concept while extending the functionality of the previous implementation, allowing students to build the application incrementally.
+The objective of this use case is to initialize the Train Consist Management App and display the initial state of the train. The application creates an empty train consist using an `ArrayList` and displays the initial number of bogies.
 
----
+### Problem Statement
 
-## Features
+A railway system needs an application to manage the train consist. Before adding passenger or goods bogies, the system should initialize an empty train consist and display its current status.
 
-* Initialize and manage a train consist
-* Add and remove passenger bogies
-* Track unique bogie IDs
-* Maintain ordered train formations
-* Preserve insertion order with collections
-* Map bogies to seating capacities
-* Sort bogies using Comparator
-* Filter and group bogies using Stream API
-* Calculate total seating capacity
-* Validate Train IDs and Cargo Codes using Regex
-* Perform safety compliance checks
-* Compare Loop vs Stream performance
-* Handle checked and unchecked exceptions
-* Implement Bubble Sort and Arrays.sort()
-* Perform Linear Search and Binary Search
-* Apply defensive programming using exceptions
+### Concepts Used
 
----
+* Java Class
+* `main()` Method
+* `List` Interface
+* `ArrayList`
+* `System.out.println()`
+* `size()` Method
 
-## Technologies Used
+### Requirements
 
-* Java
-* Eclipse IDE
-* Java Collections Framework
-* Java Stream API
-* Regular Expressions (Regex)
-* Exception Handling
-* Data Structures and Algorithms
-* Git & GitHub
+* Create a Java application.
+* Display a welcome message.
+* Initialize an empty `ArrayList` to represent the train consist.
+* Display the initial bogie count using the `size()` method.
 
----
+### Expected Output
 
-## Project Structure
-
-```text
-TrainConsistManagement/
-│
-├── src/
-│   └── com/
-│       └── bridgelabz/
-│           └── trainconsist/
-│
-├── README.md
-└── .gitignore
+```
+=====================================
+   Train Consist Management App
+=====================================
+Train consist initialized successfully.
+Initial Bogie Count : 0
 ```
 
----
+### Learning Outcome
 
-## Use Cases
+* Understand the entry point of a Java application.
+* Learn how to create dynamic collections using `ArrayList`.
+* Understand the `List` interface and its implementation.
+* Learn how to determine the number of elements using the `size()` method.
 
-* UC1 – Initialize Train and Display Consist Summary
-* UC2 – Add Passenger Bogies using ArrayList
-* UC3 – Track Unique Bogie IDs using HashSet
-* UC4 – Maintain Ordered Bogies using LinkedList
-* UC5 – Preserve Insertion Order using LinkedHashSet
-* UC6 – Map Bogies to Capacity using HashMap
-* UC7 – Sort Bogies using Comparator
-* UC8 – Filter Bogies using Stream API
-* UC9 – Group Bogies using Collectors.groupingBy()
-* UC10 – Count Total Seats using reduce()
-* UC11 – Validate Train ID and Cargo Code using Regex
-* UC12 – Safety Compliance Check using Streams
-* UC13 – Loop vs Stream Performance Comparison
-* UC14 – Handle Invalid Capacity using Custom Exception
-* UC15 – Safe Cargo Assignment using try-catch-finally
-* UC16 – Bubble Sort Passenger Capacities
-* UC17 – Sort Bogie Names using Arrays.sort()
-* UC18 – Linear Search for Bogie ID
-* UC19 – Binary Search for Bogie ID
-* UC20 – Exception Handling During Search Operations
+### Author
 
----
-
-## Learning Outcomes
-
-This project provides practical experience with:
-
-* Core Java Programming
-* Object-Oriented Programming (OOP)
-* Java Collections Framework
-* Lambda Expressions
-* Stream API
-* Comparator
-* HashMap, HashSet, LinkedList, ArrayList
-* Regular Expressions
-* Custom Exceptions
-* Sorting Algorithms
-* Searching Algorithms
-* Performance Benchmarking
-* Defensive Programming
-* Clean Code Practices
-
----
-
-## How to Run
-
-1. Clone the repository.
-2. Import the project into Eclipse or any Java IDE.
-3. Run the required use case.
-4. Observe the console output.
-
----
-
-## Author
-
-**Raju**
+Raju
