@@ -1,53 +1,50 @@
-# Train Consist Management App - UC9
+# Train Consist Management App - UC10
 
-## Use Case 9: Group Bogies by Type (Collectors.groupingBy)
+## Use Case 10: Count Total Seats in Train (reduce)
 
 ### Objective
 
-The objective of this use case is to group bogies into categories using Java Stream API and `Collectors.groupingBy()`. The application organizes bogies into a `Map`, where each key represents a bogie type and the corresponding value is a list of bogies belonging to that category.
+The objective of this use case is to calculate the total seating capacity of all passenger bogies using Java Stream API. The application transforms bogie objects into their seating capacities using `map()` and aggregates them into a single total using `reduce()`.
 
 ### Problem Statement
 
-Railway administrators often need to organize bogies by category, such as Passenger and Goods, instead of viewing a flat list. Grouping improves reporting and data analysis by presenting related bogies together.
+Railway administrators need to know the total seating capacity of a train for planning and reporting. Instead of manually adding capacities with loops, the Stream API provides a concise and readable aggregation mechanism.
 
 ### Concepts Used
 
 * Stream API
-* Collectors.groupingBy()
-* Map
-* List
-* Lambda Expressions
+* stream()
+* map()
+* reduce()
 * Method References
-* forEach()
+* Integer::sum
+* Aggregation
 
 ### Requirements
 
-* Create a `Bogie` class with `name`, `type`, and `capacity`.
+* Reuse the `Bogie` class.
 * Create a `List<Bogie>`.
-* Add passenger and goods bogies.
-* Group bogies by type using `Collectors.groupingBy()`.
-* Store the result in `Map<String, List<Bogie>>`.
-* Display the grouped bogies.
+* Add:
+
+  * Sleeper (72)
+  * AC Chair (56)
+  * First Class (24)
+* Extract capacities using `map()`.
+* Calculate the total using `reduce(0, Integer::sum)`.
+* Display the total seating capacity.
 
 ### Expected Output
 
 ```text
-Passenger :
-Sleeper (72 Seats)
-AC Chair (56 Seats)
-First Class (24 Seats)
-
-Goods :
-Coal Wagon (0 Seats)
-Oil Tanker (0 Seats)
+Total Seating Capacity : 152
 ```
 
 ### Learning Outcomes
 
-* Understand how `Collectors.groupingBy()` works.
-* Learn to transform a flat list into grouped data.
-* Work with `Map<String, List<T>>`.
-* Use Stream API for structured data processing.
+* Understand how `map()` transforms stream elements.
+* Learn how `reduce()` aggregates multiple values into one.
+* Use method references for concise code.
+* Replace manual summation loops with functional programming.
 
 ### Author
 

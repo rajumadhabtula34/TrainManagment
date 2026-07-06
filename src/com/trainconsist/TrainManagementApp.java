@@ -2,8 +2,6 @@ package com.trainconsist;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 public class TrainManagementApp {
 
@@ -16,23 +14,15 @@ public class TrainManagementApp {
         // Create list of bogies
         List<Bogie> bogies = new ArrayList<>();
 
-        bogies.add(new Bogie("Sleeper", "Passenger", 72));
-        bogies.add(new Bogie("AC Chair", "Passenger", 56));
-        bogies.add(new Bogie("First Class", "Passenger", 24));
-        bogies.add(new Bogie("Coal Wagon", "Goods", 0));
-        bogies.add(new Bogie("Oil Tanker", "Goods", 0));
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("First Class", 24));
 
-        // Group bogies by type
-        Map<String, List<Bogie>> groupedBogies = bogies.stream()
-                .collect(Collectors.groupingBy(Bogie::getType));
+        // Calculate total seating capacity
+        int totalSeats = bogies.stream()
+                .map(Bogie::getCapacity)
+                .reduce(0, Integer::sum);
 
-        // Display grouped bogies
-        System.out.println("\nGrouped Bogies:");
-
-        groupedBogies.forEach((type, list) -> {
-            System.out.println(type + " :");
-            list.forEach(System.out::println);
-            System.out.println();
-        });
+        System.out.println("\nTotal Seating Capacity : " + totalSeats);
     }
 }
