@@ -1,8 +1,8 @@
 package com.trainconsist;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class TrainManagementApp {
 
@@ -12,20 +12,20 @@ public class TrainManagementApp {
         System.out.println("   Train Consist Management App");
         System.out.println("=====================================");
 
-        // Create a list of bogies
+        // Create list of passenger bogies
         List<Bogie> bogies = new ArrayList<>();
 
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
 
-        // Sort bogies by capacity
-        bogies.sort(Comparator.comparingInt(Bogie::getCapacity));
+        // Filter bogies with capacity greater than 60
+        List<Bogie> filteredBogies = bogies.stream()
+                                           .filter(b -> b.getCapacity() > 60)
+                                           .collect(Collectors.toList());
 
-        System.out.println("\nPassenger Bogies Sorted by Capacity:");
+        System.out.println("\nPassenger Bogies with Capacity > 60:");
 
-        for (Bogie bogie : bogies) {
-            System.out.println(bogie);
-        }
+        filteredBogies.forEach(System.out::println);
     }
 }

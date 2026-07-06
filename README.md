@@ -1,51 +1,53 @@
-# Train Consist Management App - UC7
+# Train Consist Management App - UC8
 
-## Use Case 7: Sort Bogies by Capacity (Comparator)
+## Use Case 8: Filter Passenger Bogies Using Streams
 
 ### Objective
 
-The objective of this use case is to sort passenger bogies based on their seating capacity using Java's `Comparator` interface. The application models each bogie as an object and applies custom sorting logic to arrange bogies in ascending order of capacity.
+The objective of this use case is to filter passenger bogies based on their seating capacity using the Java Stream API. The application demonstrates a functional programming approach by selecting only those bogies that satisfy a given condition.
 
 ### Problem Statement
 
-In a railway system, passenger bogies have different seating capacities. To support planning and reporting, the system should sort bogies by their capacity rather than displaying them in the order they were added.
+Railway administrators often need to identify only high-capacity passenger bogies for planning and reporting. Instead of using traditional loops, Java Streams provide a concise and readable way to filter data based on business rules.
 
 ### Concepts Used
 
-* Custom Class
-* List Collection
-* Comparator Interface
-* Comparator.comparingInt()
-* Method Reference
-* sort() Method
+* Stream API
+* stream()
+* filter()
+* Lambda Expressions
+* collect()
+* Collectors.toList()
+* forEach()
+* Method References
 
 ### Requirements
 
-* Create a `Bogie` class with `name` and `capacity` fields.
+* Reuse the `Bogie` class.
 * Create a `List<Bogie>`.
 * Add:
 
   * Sleeper (72)
   * AC Chair (56)
   * First Class (24)
-* Sort the list using `Comparator.comparingInt()`.
-* Display the sorted bogies.
+* Filter bogies with capacity greater than **60**.
+* Store the filtered result in a new list.
+* Display the filtered bogies.
 
 ### Expected Output
 
 ```text
-Passenger Bogies Sorted by Capacity:
-First Class - 24 Seats
-AC Chair - 56 Seats
+Passenger Bogies with Capacity > 60:
 Sleeper - 72 Seats
 ```
 
 ### Learning Outcomes
 
-* Understand custom object collections.
-* Learn to sort objects using `Comparator`.
-* Use method references for cleaner code.
-* Apply business rules through custom sorting.
+* Understand the Java Stream API.
+* Learn to filter collections using `filter()`.
+* Use lambda expressions for concise business logic.
+* Convert streams back to collections using `Collectors.toList()`.
+* Improve code readability through functional programming.
 
 ### Author
 
